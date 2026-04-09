@@ -1,0 +1,13 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<h2 class="mb-4">Tổng quan hệ thống quản lý kho</h2>
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card card-stat"><div class="card-body"><h6>Tổng sản phẩm</h6><h3>@Model.TotalProducts</h3></div></div></div>
+    <div class="col-md-4"><div class="card card-stat"><div class="card-body"><h6>Tổng nhà cung cấp</h6><h3>@Model.TotalSuppliers</h3></div></div></div>
+    <div class="col-md-4"><div class="card card-stat"><div class="card-body"><h6>Tổng giá trị tồn kho</h6><h3>@Model.TotalInventoryValue.ToString("N0")</h3></div></div></div>
+    <div class="col-md-4"><div class="card card-stat"><div class="card-body"><h6>Phiếu nhập</h6><h3>@Model.TotalReceipts</h3></div></div></div>
+    <div class="col-md-4"><div class="card card-stat"><div class="card-body"><h6>Phiếu xuất</h6><h3>@Model.TotalIssues</h3></div></div></div>
+    <div class="col-md-4"><div class="card card-stat"><div class="card-body"><h6>Sản phẩm sắp hết</h6><h3>@Model.LowStockProducts</h3></div></div></div>
+</div>

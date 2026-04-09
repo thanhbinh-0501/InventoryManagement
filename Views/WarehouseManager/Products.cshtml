@@ -1,0 +1,134 @@
+@model InventoryManagement.Controllers.ProductPageVm
+@{
+    ViewData["Title"] = "Quan ly san pham kho";
+    var totalPages = (int)Math.Ceiling((double)Model.TotalItems / Math.Max(Model.PageSize, 1));
+}
+
+<h2>@ViewData["Title"]</h2>
+
+@if (TempData["Success"] is string ok)
+{
+    <div class="alert alert-success">@ok</div>
+}
+@if (TempData["Error"] is string err)
+{
+    <div class="alert alert-danger">@err</div>
+}
+
+<form asp-action="Products" method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input type="text" name="keyword" value="@Model.Keyword" class="form-control" placeholder="Tim theo ma/ten san pham" />
+    </div>
+    <div class="col-md-3">
+        <select name="categoryId" class="form-select">
+            <option value="">-- Tat ca danh muc --</option>
+            @foreach (var c in Model.Categories)
+            {
+                if (Model.CategoryId == c.Id)
+                {
+                    <option value="@c.Id" selected="selected">@c.Name</option>
+                }
+                else
+                {
+                    <option value="@c.Id">@c.Name</option>
+                }
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="pageSize" class="form-select">
+            @foreach (var size in new[] { 5, 10, 20, 50 })
+            {
+                if (Model.PageSize == size)
+                {
+                    <option value="@size" selected="selected">@size / trang</option>
+                }
+                else
+                {
+                    <option value="@size">@size / trang</option>
+                }
+            }
+        </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Tim/Lọc</button>
+        <a asp-action="Products" class="btn btn-outline-secondary">Reset</a>
+    </div>
+</form>
+
+<div class="mb-3 d-flex gap-2">
+    <a asp-action="Import" class="btn btn-success">Nhap kho</a>
+    <a asp-action="Export" class="btn btn-warning">Xuat kho</a>
+    <a asp-action="History" class="btn btn-info">Lich su giao dich</a>
+    <a asp-action="StockByDate" class="btn btn-dark">Ton kho theo ngay</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Ma</th>
+            <th>Ten san pham</th>
+            <th>Danh muc</th>
+            <th>Don vi</th>
+            <th>Ton kho</th>
+            <th>Anh</th>
+            <th style="width: 280px;">Upload anh</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Items.Any())
+        {
+            <tr><td colspan="7" class="text-center">Khong co du lieu.</td></tr>
+        }
+        else
+        {
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>@item.ProductCode</td>
+                    <td>@item.ProductName</td>
+                    <td>@item.CategoryName</td>
+                    <td>@item.Unit</td>
+                    <td>@item.QuantityInStock</td>
+                    <td>
+                        @if (!string.IsNullOrWhiteSpace(item.ImagePath))
+                        {
+                            <img src="@item.ImagePath" style="width:60px;height:60px;object-fit:cover;" />
+                        }
+                        else
+                        {
+                            <span class="text-muted">Chua co</span>
+                        }
+                    </td>
+                    <td>
+                        <form asp-action="UploadProductImage" method="post" enctype="multipart/form-data" class="d-flex gap-2">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="productId" value="@item.Id" />
+                            <input type="file" name="image" class="form-control form-control-sm" accept=".jpg,.jpeg,.png,.webp" required />
+                            <button class="btn btn-sm btn-outline-primary">Upload</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+@if (totalPages > 1)
+{
+    <nav>
+        <ul class="pagination">
+            @for (var p = 1; p <= totalPages; p++)
+            {
+                <li class="page-item @(p == Model.Page ? "active" : "")">
+                    <a class="page-link"
+                       asp-action="Products"
+                       asp-route-page="@p"
+                       asp-route-pageSize="@Model.PageSize"
+                       asp-route-keyword="@Model.Keyword"
+                       asp-route-categoryId="@Model.CategoryId">@p</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

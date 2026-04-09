@@ -1,0 +1,67 @@
+@model InventoryManagement.Controllers.HistoryVm
+@{
+    ViewData["Title"] = "Lich su giao dich kho";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="History" method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <label class="form-label">Tu ngay</label>
+        <input type="date" name="fromDate" class="form-control" value="@Model.FromDate.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Den ngay</label>
+        <input type="date" name="toDate" class="form-control" value="@Model.ToDate.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="col-md-3 align-self-end d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Loc</button>
+        <a asp-action="Products" class="btn btn-outline-secondary">Quay lai</a>
+    </div>
+</form>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Ngay</th>
+            <th>Loai</th>
+            <th>San pham</th>
+            <th>So luong</th>
+            <th>Don gia</th>
+            <th>Thanh tien</th>
+            <th>Nguoi tao</th>
+            <th>Ghi chu</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Items.Any())
+        {
+            <tr><td colspan="8" class="text-center">Khong co giao dich trong khoang thoi gian nay.</td></tr>
+        }
+        else
+        {
+            @foreach (var x in Model.Items)
+            {
+                <tr>
+                    <td>@x.TransactedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        @if (x.Type == "IMPORT")
+                        {
+                            <span class="badge bg-success">Nhap</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Xuat</span>
+                        }
+                    </td>
+                    <td>@x.ProductName</td>
+                    <td>@x.Quantity</td>
+                    <td>@x.UnitPrice.ToString("N0")</td>
+                    <td>@((x.Quantity * x.UnitPrice).ToString("N0"))</td>
+                    <td>@x.CreatedBy</td>
+                    <td>@x.Note</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

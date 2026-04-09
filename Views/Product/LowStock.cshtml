@@ -1,0 +1,11 @@
+@model IEnumerable<Product>
+<h2>Danh sách sản phẩm sắp hết hàng</h2>
+<table class="table table-bordered">
+<thead><tr><th>Mã</th><th>Tên</th><th>Loại</th><th>Tồn kho</th><th>Tồn tối thiểu</th></tr></thead>
+<tbody>
+@foreach (var item in Model)
+{
+<tr><td>@item.ProductCode</td><td>@item.ProductName</td><td>@item.Category?.Name</td><td>@item.QuantityInStock</td><td>@item.MinimumStock</td></tr>
+}
+</tbody>
+</table>

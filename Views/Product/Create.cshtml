@@ -1,0 +1,17 @@
+@model Product
+<h2>Thêm sản phẩm</h2>
+<div class="form-card">
+<form method="post">
+<div class="row">
+<div class="col-md-6 mb-3"><label asp-for="ProductCode" class="form-label"></label><input asp-for="ProductCode" class="form-control" /></div>
+<div class="col-md-6 mb-3"><label asp-for="ProductName" class="form-label"></label><input asp-for="ProductName" class="form-control" /></div>
+<div class="col-md-6 mb-3"><label asp-for="CategoryId" class="form-label"></label><select asp-for="CategoryId" asp-items="ViewBag.CategoryId" class="form-select"></select></div>
+<div class="col-md-6 mb-3"><label asp-for="Unit" class="form-label"></label><input asp-for="Unit" class="form-control" /></div>
+<div class="col-md-6 mb-3"><label asp-for="ImportPrice" class="form-label"></label><input asp-for="ImportPrice" class="form-control" /></div>
+<div class="col-md-6 mb-3"><label asp-for="ExportPrice" class="form-label"></label><input asp-for="ExportPrice" class="form-control" /></div>
+<div class="col-md-6 mb-3"><label asp-for="QuantityInStock" class="form-label"></label><input asp-for="QuantityInStock" class="form-control" /></div>
+<div class="col-md-6 mb-3"><label asp-for="MinimumStock" class="form-label"></label><input asp-for="MinimumStock" class="form-control" /></div>
+</div>
+<button class="btn btn-primary">Lưu</button> <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+</form>
+</div>

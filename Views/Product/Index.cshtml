@@ -1,0 +1,17 @@
+@model IEnumerable<Product>
+<h2>Quản lý sản phẩm</h2>
+<div class="d-flex justify-content-between mb-3">
+    <form method="get" class="d-flex gap-2"><input name="keyword" class="form-control" placeholder="Tìm mã hoặc tên sản phẩm" /><button class="btn btn-outline-primary">Tìm</button></form>
+    <div><a asp-action="LowStock" class="btn btn-warning">Sản phẩm sắp hết</a> <a asp-action="Create" class="btn btn-primary">Thêm sản phẩm</a></div>
+</div>
+<table class="table table-bordered table-striped">
+<thead><tr><th>Mã SP</th><th>Tên SP</th><th>Loại</th><th>Tồn</th><th>Tồn tối thiểu</th><th>Giá nhập</th><th>Giá bán</th><th></th></tr></thead>
+<tbody>
+@foreach (var item in Model)
+{
+<tr>
+    <td>@item.ProductCode</td><td>@item.ProductName</td><td>@item.Category?.Name</td><td>@item.QuantityInStock</td><td>@item.MinimumStock</td><td>@item.ImportPrice.ToString("N0")</td><td>@item.ExportPrice.ToString("N0")</td>
+    <td><a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Sửa</a> <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger" onclick="return confirm('Xóa bản ghi?')">Xóa</a></td>
+</tr>
+}
+</tbody></table>

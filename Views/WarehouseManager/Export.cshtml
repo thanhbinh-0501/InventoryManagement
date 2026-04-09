@@ -1,0 +1,49 @@
+@model InventoryManagement.Controllers.StockMovementVm
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Xuat kho";
+    var products = ViewBag.Products as List<SelectListItem> ?? new List<SelectListItem>();
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="Export" method="post" class="card p-3">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+    <div class="mb-3">
+        <label asp-for="ProductId" class="form-label">San pham</label>
+        <select asp-for="ProductId" asp-items="products" class="form-select">
+            <option value="">-- Chon san pham --</option>
+        </select>
+        <span asp-validation-for="ProductId" class="text-danger"></span>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label asp-for="Quantity" class="form-label">So luong</label>
+            <input asp-for="Quantity" class="form-control" />
+            <span asp-validation-for="Quantity" class="text-danger"></span>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label asp-for="UnitPrice" class="form-label">Don gia xuat</label>
+            <input asp-for="UnitPrice" class="form-control" />
+            <span asp-validation-for="UnitPrice" class="text-danger"></span>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label asp-for="MovementDate" class="form-label">Ngay xuat</label>
+            <input asp-for="MovementDate" type="date" class="form-control" />
+            <span asp-validation-for="MovementDate" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Note" class="form-label">Ghi chu</label>
+        <textarea asp-for="Note" class="form-control"></textarea>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-warning">Xac nhan xuat kho</button>
+        <a asp-action="Products" class="btn btn-outline-secondary">Quay lai</a>
+    </div>
+</form>

@@ -1,0 +1,4 @@
+body { background: #f7f7f9; }
+.card-stat { border: none; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.table thead th { background: #212529; color: white; }
+.form-card { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }

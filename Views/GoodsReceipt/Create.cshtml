@@ -1,0 +1,15 @@
+@model GoodsReceiptCreateViewModel
+<h2>Tạo phiếu nhập kho</h2>
+<div class="form-card">
+<form method="post">
+<div asp-validation-summary="All" class="text-danger"></div>
+<div class="row">
+<div class="col-md-6 mb-3"><label asp-for="SupplierId" class="form-label">Nhà cung cấp</label><select asp-for="SupplierId" asp-items="Model.Suppliers" class="form-select"></select></div>
+<div class="col-md-6 mb-3"><label asp-for="ProductId" class="form-label">Sản phẩm</label><select asp-for="ProductId" asp-items="Model.Products" class="form-select"></select></div>
+<div class="col-md-6 mb-3"><label asp-for="Quantity" class="form-label"></label><input asp-for="Quantity" class="form-control" /></div>
+<div class="col-md-6 mb-3"><label asp-for="UnitPrice" class="form-label"></label><input asp-for="UnitPrice" class="form-control" /></div>
+<div class="col-md-12 mb-3"><label asp-for="Note" class="form-label"></label><textarea asp-for="Note" class="form-control"></textarea></div>
+</div>
+<button class="btn btn-primary">Lưu phiếu nhập</button> <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+</form>
+</div>

@@ -1,0 +1,48 @@
+@model InventoryManagement.Controllers.StockByDateVm
+@{
+    ViewData["Title"] = "Ton kho theo ngay";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="StockByDate" method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <label class="form-label">Ngay can xem ton</label>
+        <input type="date" name="date" class="form-control" value="@Model.Date.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="col-md-3 align-self-end d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Xem ton</button>
+        <a asp-action="Products" class="btn btn-outline-secondary">Quay lai</a>
+    </div>
+</form>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ma SP</th>
+            <th>Ten SP</th>
+            <th>Tong nhap</th>
+            <th>Tong xuat</th>
+            <th>Ton den ngay</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Items.Any())
+        {
+            <tr><td colspan="5" class="text-center">Khong co du lieu.</td></tr>
+        }
+        else
+        {
+            @foreach (var x in Model.Items)
+            {
+                <tr>
+                    <td>@x.ProductCode</td>
+                    <td>@x.ProductName</td>
+                    <td>@x.Imported</td>
+                    <td>@x.Exported</td>
+                    <td class="fw-bold">@x.Balance</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

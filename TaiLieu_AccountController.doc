@@ -1,0 +1,235 @@
+TRƯỜNG .............................................................
+KHOA ...............................................................
+
+BÁO CÁO ĐỒ ÁN
+HỆ THỐNG NGHIỆP VỤ QUẢN LÝ KHO
+(Phân hệ tài khoản và xác thực người dùng)
+
+Giảng viên hướng dẫn: ..............................................
+Sinh viên thực hiện: ...............................................
+Lớp: ...............................................................
+Niên khóa: .........................................................
+
+
+MỤC LỤC
+LỜI MỞ ĐẦU
+CHƯƠNG 1. TỔNG QUAN ĐỀ TÀI
+  1.1. Bối cảnh và lý do chọn đề tài
+  1.2. Mục tiêu xây dựng hệ thống
+  1.3. Phạm vi đề tài
+  1.4. Công nghệ sử dụng
+CHƯƠNG 2. KHẢO SÁT VÀ PHÂN TÍCH NGHIỆP VỤ QUẢN LÝ KHO
+  2.1. Mô tả bài toán nghiệp vụ
+  2.2. Các vai trò người dùng trong hệ thống
+  2.3. Quy trình nghiệp vụ tổng quát
+  2.4. Yêu cầu chức năng và phi chức năng
+CHƯƠNG 3. THIẾT KẾ HỆ THỐNG
+  3.1. Kiến trúc tổng thể
+  3.2. Thiết kế dữ liệu liên quan đến người dùng và xác thực
+  3.3. Thiết kế luồng đăng nhập/đăng xuất
+  3.4. Thiết kế bảo mật
+CHƯƠNG 4. CÀI ĐẶT VÀ HIỆN THỰC PHÂN HỆ TÀI KHOẢN
+  4.1. Giới thiệu AccountController
+  4.2. Phân tích chi tiết các action
+  4.3. Luồng xử lý thực tế trong mã nguồn
+  4.4. Giao diện và thông báo lỗi
+CHƯƠNG 5. KIỂM THỬ, ĐÁNH GIÁ VÀ HƯỚNG PHÁT TRIỂN
+  5.1. Kịch bản kiểm thử
+  5.2. Kết quả kiểm thử
+  5.3. Đánh giá ưu/nhược điểm
+  5.4. Hướng phát triển
+KẾT LUẬN
+TÀI LIỆU THAM KHẢO
+
+
+LỜI MỞ ĐẦU
+Trong bối cảnh số hóa hoạt động doanh nghiệp, việc quản lý kho bằng phương pháp thủ công đang bộc lộ nhiều hạn chế như sai lệch tồn kho, khó truy vết nhập xuất và tốn nhiều thời gian tổng hợp báo cáo. Vì vậy, việc xây dựng hệ thống nghiệp vụ quản lý kho là cần thiết nhằm chuẩn hóa quy trình, tăng độ chính xác và nâng cao hiệu quả vận hành.
+
+Báo cáo này trình bày nội dung phân tích, thiết kế và hiện thực một phần quan trọng của hệ thống là phân hệ tài khoản người dùng, cụ thể thông qua file mã nguồn Controllers/AccountController.cs. Phân hệ này đảm bảo người dùng được xác thực trước khi truy cập chức năng nghiệp vụ, góp phần bảo mật dữ liệu kho và phân quyền vận hành phù hợp.
+
+
+CHƯƠNG 1. TỔNG QUAN ĐỀ TÀI
+
+1.1. Bối cảnh và lý do chọn đề tài
+Quản lý kho là nghiệp vụ cốt lõi trong các đơn vị kinh doanh hàng hóa. Dữ liệu nhập kho, xuất kho, tồn kho và kiểm kê cần được xử lý chính xác theo thời gian thực. Một hệ thống phần mềm quản lý kho giúp:
+- Giảm sai sót khi cập nhật số liệu.
+- Tăng tốc độ tra cứu hàng hóa và lịch sử giao dịch.
+- Hỗ trợ ra quyết định dựa trên dữ liệu tồn kho.
+- Tăng tính minh bạch và khả năng kiểm soát nội bộ.
+
+1.2. Mục tiêu xây dựng hệ thống
+- Xây dựng hệ thống quản lý kho có khả năng quản lý danh mục hàng hóa, nhập xuất tồn.
+- Đảm bảo chỉ người dùng hợp lệ được truy cập hệ thống.
+- Cung cấp nền tảng bảo mật cơ bản cho dữ liệu nghiệp vụ.
+- Tạo kiến trúc dễ mở rộng cho các chức năng nâng cao sau này.
+
+1.3. Phạm vi đề tài
+Trong phạm vi tài liệu này, nội dung tập trung vào phân hệ xác thực người dùng:
+- Hiển thị màn hình đăng nhập.
+- Xử lý đăng nhập bằng email/mật khẩu.
+- Đăng xuất người dùng.
+- Xử lý trường hợp không có quyền truy cập.
+
+1.4. Công nghệ sử dụng
+- Nền tảng: ASP.NET Core MVC.
+- Cơ chế xác thực: ASP.NET Core Identity.
+- Ngôn ngữ: C#.
+- Mô hình: MVC (Model - View - Controller).
+
+
+CHƯƠNG 2. KHẢO SÁT VÀ PHÂN TÍCH NGHIỆP VỤ QUẢN LÝ KHO
+
+2.1. Mô tả bài toán nghiệp vụ
+Bài toán quản lý kho yêu cầu hệ thống phải ghi nhận chính xác vòng đời hàng hóa từ khi nhập kho đến khi xuất kho. Dữ liệu cần đồng bộ giữa các bộ phận: mua hàng, kho, bán hàng, kế toán và quản lý.
+
+2.2. Các vai trò người dùng trong hệ thống
+- Quản trị hệ thống (Admin): quản lý tài khoản, phân quyền, cấu hình.
+- Nhân viên kho: thực hiện nhập/xuất, kiểm kê và cập nhật tồn kho.
+- Quản lý: theo dõi báo cáo tồn kho, kiểm soát hoạt động.
+
+Trong mọi trường hợp, người dùng phải được xác thực trước khi truy cập nghiệp vụ.
+
+2.3. Quy trình nghiệp vụ tổng quát
+- Bước 1: Người dùng truy cập hệ thống và đăng nhập.
+- Bước 2: Hệ thống kiểm tra thông tin xác thực.
+- Bước 3: Nếu hợp lệ, người dùng được điều hướng đến trang chính.
+- Bước 4: Người dùng thực hiện các chức năng nghiệp vụ theo quyền.
+- Bước 5: Người dùng đăng xuất khi kết thúc phiên làm việc.
+
+2.4. Yêu cầu chức năng và phi chức năng
+Yêu cầu chức năng:
+- Đăng nhập.
+- Đăng xuất.
+- Từ chối truy cập khi không đủ quyền.
+
+Yêu cầu phi chức năng:
+- Bảo mật thông tin đăng nhập.
+- Phản hồi nhanh, giao diện dễ sử dụng.
+- Dễ bảo trì, dễ mở rộng.
+
+
+CHƯƠNG 3. THIẾT KẾ HỆ THỐNG
+
+3.1. Kiến trúc tổng thể
+Hệ thống sử dụng kiến trúc MVC:
+- Model: chứa dữ liệu và ràng buộc (ví dụ LoginViewModel).
+- View: hiển thị giao diện đăng nhập, thông báo lỗi.
+- Controller: xử lý luồng nghiệp vụ (AccountController).
+
+3.2. Thiết kế dữ liệu liên quan đến người dùng và xác thực
+Phân hệ xác thực dựa trên IdentityUser, bao gồm các thông tin cơ bản của người dùng như email, mật khẩu băm và các thuộc tính bảo mật kèm theo.
+
+LoginViewModel chịu trách nhiệm nhận dữ liệu từ form đăng nhập, thường gồm:
+- Email
+- Password
+- RememberMe
+
+3.3. Thiết kế luồng đăng nhập/đăng xuất
+Luồng đăng nhập:
+- GET /Account/Login: hiển thị form.
+- POST /Account/Login: kiểm tra dữ liệu đầu vào, gọi PasswordSignInAsync.
+- Nếu thành công: chuyển hướng về Home/Index.
+- Nếu thất bại: hiển thị lỗi và giữ người dùng ở trang đăng nhập.
+
+Luồng đăng xuất:
+- /Account/Logout: gọi SignOutAsync và chuyển về Login.
+
+3.4. Thiết kế bảo mật
+- Sử dụng [ValidateAntiForgeryToken] để chống tấn công CSRF ở hành động POST.
+- Sử dụng [Authorize] để giới hạn truy cập cho người dùng đã đăng nhập.
+- Sử dụng [AllowAnonymous] cho các trang công khai như Login và AccessDenied.
+
+
+CHƯƠNG 4. CÀI ĐẶT VÀ HIỆN THỰC PHÂN HỆ TÀI KHOẢN
+
+4.1. Giới thiệu AccountController
+File mã nguồn: Controllers/AccountController.cs
+
+AccountController là bộ điều khiển trung tâm cho các tác vụ xác thực trong hệ thống quản lý kho. Lớp này sử dụng SignInManager<IdentityUser> được tiêm qua constructor để thực hiện đăng nhập/đăng xuất.
+
+4.2. Phân tích chi tiết các action
+
+a) Action Login() [GET]
+- Thuộc tính: [AllowAnonymous]
+- Mục đích: trả về trang đăng nhập.
+- Trong mã nguồn hiện tại, action này khởi tạo sẵn dữ liệu mẫu:
+  + Email: admin@inventory.local
+  + Password: 123456
+Ý nghĩa: thuận tiện cho demo hoặc kiểm thử nhanh.
+
+b) Action Login(LoginViewModel model) [POST]
+- Thuộc tính: [HttpPost], [AllowAnonymous], [ValidateAntiForgeryToken]
+- Chức năng:
+  1. Kiểm tra ModelState.
+  2. Gọi _signInManager.PasswordSignInAsync(model.Email, model.Password, model.RememberMe, false).
+  3. Nếu result.Succeeded: chuyển hướng về Home/Index.
+  4. Nếu thất bại: thêm lỗi "Sai tài khoản hoặc mật khẩu." và trả lại View.
+
+c) Action Logout()
+- Thuộc tính: [Authorize]
+- Chức năng:
+  + Gọi _signInManager.SignOutAsync().
+  + Chuyển hướng về action Login.
+
+Đảm bảo chỉ người dùng đã đăng nhập mới có thể đăng xuất đúng phiên làm việc.
+
+d) Action AccessDenied()
+- Thuộc tính: [AllowAnonymous]
+- Mục đích: hiển thị trang báo không đủ quyền truy cập.
+
+4.3. Luồng xử lý thực tế trong mã nguồn
+- Người dùng mở trang đăng nhập -> hệ thống trả view login.
+- Người dùng gửi form -> hệ thống xác thực bằng Identity.
+- Thành công -> vào trang chủ nghiệp vụ kho.
+- Thất bại -> hiển thị thông báo lỗi trực tiếp trên form.
+- Khi cần kết thúc phiên -> logout và quay về login.
+
+4.4. Giao diện và thông báo lỗi
+- Hệ thống trả lỗi nghiệp vụ rõ ràng khi thông tin đăng nhập sai.
+- Dữ liệu nhập của người dùng được giữ lại (qua model) để trải nghiệm tốt hơn.
+- Có thể mở rộng thêm các thông báo chi tiết theo chuẩn UI/UX của dự án.
+
+
+CHƯƠNG 5. KIỂM THỬ, ĐÁNH GIÁ VÀ HƯỚNG PHÁT TRIỂN
+
+5.1. Kịch bản kiểm thử
+- TC01: Truy cập trang Login khi chưa xác thực.
+- TC02: Đăng nhập đúng tài khoản/mật khẩu.
+- TC03: Đăng nhập sai mật khẩu.
+- TC04: Gửi form thiếu dữ liệu bắt buộc.
+- TC05: Thực hiện Logout sau khi đăng nhập.
+- TC06: Truy cập tài nguyên cần quyền khi chưa đăng nhập -> chuyển AccessDenied hoặc Login.
+
+5.2. Kết quả kiểm thử
+- Các chức năng đăng nhập/đăng xuất hoạt động đúng theo luồng thiết kế.
+- Thông báo lỗi phản hồi đúng khi xác thực thất bại.
+- Cơ chế anti-forgery token có mặt ở POST Login.
+
+5.3. Đánh giá ưu/nhược điểm
+Ưu điểm:
+- Mã nguồn ngắn gọn, dễ hiểu, đúng chuẩn MVC.
+- Tận dụng Identity giúp giảm rủi ro tự xây cơ chế xác thực.
+- Luồng xử lý phù hợp cho hệ thống nghiệp vụ quản lý kho ở mức cơ bản.
+
+Nhược điểm:
+- Có thông tin đăng nhập mẫu hard-code trong action GET Login (chỉ nên dùng khi demo).
+- Chưa bật lockoutOnFailure để chống brute-force.
+- Chưa tích hợp 2FA hoặc logging phục vụ audit đầy đủ.
+
+5.4. Hướng phát triển
+- Bật chính sách khóa tạm thời tài khoản khi nhập sai nhiều lần.
+- Tích hợp xác thực hai lớp (2FA).
+- Bổ sung nhật ký đăng nhập/đăng xuất và cảnh báo truy cập bất thường.
+- Tích hợp phân quyền chi tiết theo vai trò nghiệp vụ kho.
+
+
+KẾT LUẬN
+Phân hệ tài khoản trong hệ thống quản lý kho đóng vai trò nền tảng, đảm bảo chỉ người dùng hợp lệ mới được truy cập dữ liệu và chức năng nghiệp vụ. Thông qua AccountController.cs, hệ thống đã hiện thực đầy đủ các chức năng cơ bản: đăng nhập, đăng xuất, xử lý từ chối truy cập.
+
+Trong các giai đoạn tiếp theo, cần tăng cường các cơ chế bảo mật nâng cao và hoàn thiện phân quyền để hệ thống đáp ứng tốt hơn nhu cầu vận hành thực tế của doanh nghiệp.
+
+
+TÀI LIỆU THAM KHẢO
+[1] Tài liệu chính thức Microsoft ASP.NET Core MVC.
+[2] Tài liệu chính thức Microsoft ASP.NET Core Identity.
+[3] Giáo trình Phân tích thiết kế hệ thống thông tin quản lý.

@@ -1,0 +1,19 @@
+### API test nhanh (REST Client / VS Code / Rider)
+### Doi URL neu ban chay bang Visual Studio (xem launchSettings.json -> applicationUrl)
+
+@baseHttp = http://localhost:60771
+@baseHttps = https://localhost:60770
+### Neu chay run.bat: doi thanh http://localhost:5000
+# @baseHttp = http://localhost:5000
+
+### Health (JSON)
+GET {{baseHttp}}/api/DiagnosticsApi/health
+Accept: application/json
+
+### Kiem tra DB + dem ban ghi (JSON)
+GET {{baseHttp}}/api/DiagnosticsApi/db
+Accept: application/json
+
+### (Tuong duong HTTPS - bo qua neu chua trust cert)
+# GET {{baseHttps}}/api/DiagnosticsApi/health
+# Accept: application/json
